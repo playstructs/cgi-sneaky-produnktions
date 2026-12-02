@@ -42,8 +42,9 @@ for (const rel of [...walk(path.join(UPSTREAM_SRC, 'js')), ...walk(path.join(UPS
   if (SKIP.test(rel)) continue;
   const lines = patch(rel, fs.readFileSync(path.join(UPSTREAM_SRC, rel), 'utf8')).code.split('\n');
   lines.forEach((line, i) => {
-    // CSS classes and element ids keep webapp's names.
-    const shown = line.replace(/\b(class|id)="[^"]*"|getElementById\('[^']*'\)|snc-logo[\w-]*/g, '');
+    // CSS classes and element ids keep webapp's names, as do the Performance
+    // Review's speaker (SNCORP, 'sncorp') and its copy keys.
+    const shown = line.replace(/\b(class|id)="[^"]*"|getElementById\('[^']*'\)|snc-logo[\w-]*|\bSNCORP\b|\bsncorp\b|'briefing\.sn-corporation'/g, '');
     if (BRANDING.test(shown)) report('branding', `${rel}:${i + 1}: ${line.trim().slice(0, 140)}`);
   });
 }

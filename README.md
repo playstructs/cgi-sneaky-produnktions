@@ -3,7 +3,7 @@
 The [structs-webapp](https://github.com/playstructs/structs-webapp) game client
 for [Sneaky Produnktions](https://x.com/SneakyProds)' Structs guild (`SNEAK`,
 guild `0-18`). structs-webapp is a git submodule (`structs-webapp/`, following its
-`main`) and its client is built as it is: its own JavaScript, page, styles and
+`objectives` branch) and its client is built as it is: its own JavaScript, page, styles and
 art, in English, with its webpack configuration as the starting point. What
 this repository adds is the overlay in [`sneaky/`](sneaky/README.md), applied while
 webpack reads webapp's sources. Nothing in the submodule is edited, so a newer
@@ -31,7 +31,8 @@ npm run dev          # http://localhost:5203
 npm run update:webapp
 ```
 
-This moves the submodule to the latest `main`, installs its dependencies and
+This moves the submodule to the latest `objectives` (the branch `.gitmodules`
+names), installs its dependencies and
 runs the check, which lists what the update touched:
 
 | Report | Meaning | What to do |

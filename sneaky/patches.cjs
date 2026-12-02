@@ -212,4 +212,16 @@ module.exports = {
   ],
   'js/view_models/templates/OrientationStructDeployedTemplate.js': navLabel,
   'js/view_models/templates/HRBotTalkingTemplate.js': navLabel,
+  // The Performance Review (objectives): its dialogue and arrival briefing.
+  'js/i18n/en/sequences.js': [
+    ['all SN.CORP employees must complete', `all ${GUILD_CAPS} employees must complete`],
+    ['continuing value to SN.CORP by completing', `continuing value to ${GUILD_CAPS} by completing`],
+    ["'briefing.sn-corporation': 'SN.Corporation',", `'briefing.sn-corporation': '${GUILD}',`],
+  ],
+  'js/i18n/en/objectives.js': [
+    ['top 99.999% of all SN.CORP employees.', `top 99.999% of all ${GUILD_CAPS} employees.`],
+    ["'SN.CORP values your contributions.", `'${GUILD_CAPS} values your contributions.`],
+    ['bottom 1% of all SN.CORP employees.', `bottom 1% of all ${GUILD_CAPS} employees.`],
+    ['keep up with SN.CORP quotas', `keep up with ${GUILD_CAPS} quotas`],
+  ],
 };

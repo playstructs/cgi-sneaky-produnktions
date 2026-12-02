@@ -38,7 +38,8 @@ const PUBLIC_DIRS = [
 
 // Upstream's public/ is served by PHP: skip the front controller, Apache's
 // rules and anything a local upstream build left there (ours replace them).
-const SKIP = /^(index\.php|\.htaccess|data\/|js\/(index|sectorBlitz|test|vendors-)|js\/manifest\.json|js\/workers\/)|(^|\/)\.DS_Store$/;
+// data/journal/ is the Journal's content, which the client fetches.
+const SKIP = /^(index\.php|\.htaccess|data\/(?!journal\/)|js\/(index|sectorBlitz|test|vendors-)|js\/manifest\.json|js\/workers\/)|(^|\/)\.DS_Store$/;
 
 function walk(dir, base = dir, out = []) {
   for (const entry of fs.readdirSync(dir, {withFileTypes: true})) {
