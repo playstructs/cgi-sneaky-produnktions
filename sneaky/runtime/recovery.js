@@ -16,6 +16,10 @@
 // needs a guild API session the player can't have yet. Recovery then waits
 // for the chain to show the move and for the guild API to know the player and
 // accept their login (its indexer trails the chain by a few blocks).
+//
+// When recovery can't go on it throws. webapp takes only a false from its
+// recovery to mean a wrong key ("did not match any known account"); none of
+// these stops is that, so webapp says recovery is unavailable instead.
 import {chain} from './guild.js';
 import {FEE} from '../../structs-webapp/src/js/constants/Fee.js';
 
@@ -124,26 +128,28 @@ async function sendJoin(authManager, address, guildId, signal) {
  * @param {string} address the recovery key's address
  * @param {AbortSignal} signal
  * @param {function(string): void} say shows progress on the waiting page
- * @return {Promise<boolean>} whether recovery may go on: the chain shows the
- *   player in this guild, or the key is no player's (webapp then reports it)
+ * @return {Promise<void>} once recovery may go on: the chain shows the player in
+ *   this guild (and, after a move, the guild API knows them), or the key is no
+ *   player's (webapp then reports a wrong key)
+ * @throws when recovery can't go on, which is never a wrong key
  */
 async function ensureInThisGuild(authManager, address, signal, say = () => {}) {
   const here = authManager.gameState.thisGuild;
-  const refuse = reason => {
+  const stopped = reason => {
     console.warn(`[sneaky] recovery stopped: ${reason}`);
-    return false;
+    return new Error(`Recovery stopped: ${reason}`);
   };
-  if (!here?.id) return refuse('no guild chosen');
+  if (!here?.id) throw stopped('no guild chosen');
 
   let player;
   try {
     player = await playerOf(address);
   } catch (error) {
-    return refuse(`the chain could not be read (${error.message})`);
+    throw stopped(`the chain could not be read (${error.message})`);
   }
   signal.throwIfAborted();
-  if (!player) return true;
-  if (player.guildId === here.id) return true;
+  if (!player) return;
+  if (player.guildId === here.id) return;
 
   let theirs;
   let ours;
@@ -153,17 +159,17 @@ async function ensureInThisGuild(authManager, address, signal, say = () => {}) {
       chain(`/structs/guild/${encodeURIComponent(here.id)}`),
     ]);
   } catch (error) {
-    return refuse(`the guilds could not be read (${error.message})`);
+    throw stopped(`the guilds could not be read (${error.message})`);
   }
   signal.throwIfAborted();
   if (theirs?.owner === player.playerId) {
     // Leaving would leave the guild they own behind.
-    return refuse(`${player.playerId} owns guild ${player.guildId}`);
+    throw stopped(`${player.playerId} owns guild ${player.guildId}`);
   }
   if (String(ours?.joinInfusionMinimum ?? '') !== '0') {
     // Joining past a minimum means moving the player's stake to this guild's
     // reactor, which recovery does not do on their behalf.
-    return refuse(`guild ${here.id} asks a join minimum of ${ours?.joinInfusionMinimum}`);
+    throw stopped(`guild ${here.id} asks a join minimum of ${ours?.joinInfusionMinimum}`);
   }
 
   const name = here.name || ours?.name || here.id;
@@ -175,7 +181,7 @@ async function ensureInThisGuild(authManager, address, signal, say = () => {}) {
   // The chain, not the transaction's outcome, decides: a join that landed
   // after its outcome was lost still counts.
   const moved = await until(async () => (await playerOf(address))?.guildId === here.id, CHAIN_WAIT_MS, signal);
-  if (!moved) return refuse(`${player.playerId} is still not in guild ${here.id}`);
+  if (!moved) throw stopped(`${player.playerId} is still not in guild ${here.id}`);
 
   say(`Waiting for ${name} to recognize your account…`);
   const known = await until(async () => {
@@ -183,11 +189,11 @@ async function ensureInThisGuild(authManager, address, signal, say = () => {}) {
     return authManager.reauthenticate();
   }, API_WAIT_MS, signal);
   if (!known) {
-    // The move is on chain, so webapp's recovery may still try.
-    console.warn(`[sneaky] recovery: guild ${here.id}'s API does not accept ${player.playerId} yet`);
+    // The move is on chain: trying again later finds the player in this guild.
+    // Going on now, webapp would find no player and report a wrong key.
+    throw stopped(`guild ${here.id}'s API does not accept ${player.playerId} yet`);
   }
   say('Recovering your account.');
-  return true;
 }
 
 export const recovery = Object.freeze({ensureInThisGuild});

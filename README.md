@@ -148,7 +148,9 @@ player of another guild is moved here first: the key signs
 `MsgGuildMembershipJoin` for this guild (allowed when its join minimum is 0),
 and recovery goes on once the chain shows the move and the guild API knows the
 player. Recovery stops instead when the player owns their guild, the guild asks
-a join minimum, or the chain can't be read (`sneaky/runtime/recovery.js`).
+a join minimum, or the chain or the guild API can't be read or doesn't catch
+up, and the page says recovery is unavailable rather than that the key is
+wrong (`sneaky/runtime/recovery.js`).
 
 | Variable (build time) | Default | |
 |---|---|---|

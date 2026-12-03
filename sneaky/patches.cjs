@@ -84,7 +84,7 @@ module.exports = {
     [
       'const primaryAddress = this.gameState.signingAccount.address;\n    const guildId = this.gameState.thisGuild.id;',
       'const primaryAddress = this.gameState.signingAccount.address;\n'
-      + '    if (!await __sneaky.recovery.ensureInThisGuild(this, primaryAddress, signal, MenuWaitingViewModel.setMessage)) return false;\n'
+      + '    await __sneaky.recovery.ensureInThisGuild(this, primaryAddress, signal, MenuWaitingViewModel.setMessage);\n'
       + '    const guildId = this.gameState.thisGuild.id;',
     ],
   ],
