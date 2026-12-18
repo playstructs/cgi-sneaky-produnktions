@@ -274,14 +274,14 @@ function open(host, {viewport = null, current, say, choose}) {
 // Sign-up --------------------------------------------------------------------
 
 /**
- * Adds "Choose Sneaky" to the sign-up profile screen (SetUsernameViewModel,
- * patched to call this once its picture is shown).
+ * Adds "Choose Sneaky" to sign-up's picture step (SetPfpViewModel, patched to
+ * call this once its picture is shown), beside webapp's Randomize.
  *
- * @param {object} viewModel SetUsernameViewModel
+ * @param {object} viewModel SetPfpViewModel
  * @param {object} menuPage webapp's MenuPage
  */
 function mount(viewModel, menuPage) {
-  const refresh = document.getElementById(viewModel.regeneratePfpBtnId);
+  const refresh = document.getElementById(viewModel.randomizePfpBtnId);
   const body = document.querySelector('.set-username-screen-body');
   if (!refresh || !body) return;
 
@@ -304,12 +304,6 @@ function mount(viewModel, menuPage) {
       menuPage.setDialogueScreenContent(`${title(c, id)} it is. Now, your display name.`, true);
     },
   }));
-}
-
-/** The profile is confirmed: the picture can't change any more. */
-function lock() {
-  document.getElementById('sneaky-gallery-btn')?.remove();
-  document.querySelector('.set-username-screen-body .sneaky-gallery')?.remove();
 }
 
 // The player's own profile ---------------------------------------------------
@@ -385,4 +379,4 @@ function mountProfile(viewModel, menuPage) {
   });
 }
 
-export const gallery = Object.freeze({open, mount, lock, profileButtonHTML, mountProfile});
+export const gallery = Object.freeze({open, mount, profileButtonHTML, mountProfile});

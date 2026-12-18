@@ -142,7 +142,8 @@ module.exports = {
     ],
   ],
   'js/view_models/signup/SignupSuccessViewModel.js': [
-    ['<div>Your account has been created. Keep your Recovery Key safe; you will need it if you lose access to your account.</div>',
+    ...navLabel,
+    ['<div>Keep your Recovery Key safe; you will need it if you lose access to your account.</div>',
       '<div>Your account has been created.</div>'],
   ],
   // The Account page: Download Player (a file holding the mnemonic) in place
@@ -155,11 +156,11 @@ module.exports = {
       "    __sneaky.account.bindDownload(this);\n",
     ],
   ],
-  'js/view_models/signup/SetUsernameViewModel.js': [
+  'js/view_models/signup/SetPfpViewModel.js': [
     ...navLabel,
     ['    this.initPfp();\n', '    this.initPfp();\n    __sneaky.gallery.mount(this, MenuPage);\n'],
-    ['    regeneratePfpBtn.disabled = true;\n', '    regeneratePfpBtn.disabled = true;\n    __sneaky.gallery.lock();\n'],
   ],
+  'js/view_models/signup/SetUsernameViewModel.js': navLabel,
   'js/view_models/account/AccountProfileViewModel.js': [
     ['<div class="profile-header-image">${pfpViewer.renderHTML()}</div>', '<div class="profile-header-image">${pfpViewer.renderHTML()}</div>${__sneaky.gallery.profileButtonHTML(this)}'],
     ['  initPageCode() {\n    if (this.isOwnProfile) {\n', '  initPageCode() {\n    if (this.isOwnProfile) {\n      __sneaky.gallery.mountProfile(this, MenuPage);\n'],
@@ -187,12 +188,22 @@ module.exports = {
   'js/view_models/signup/ConnectingToCorp2ViewModel.js': [...navLabel, ...logo],
   'js/view_models/signup/Orientation1ViewModel.js': [
     ...navLabel,
+    ['new career with SN.CORP.`', `new career with ${GUILD_CAPS}.\``],
     ['>SN.CORPORATION</span>', `>${GUILD_CAPS}</span>`],
   ],
-  'js/view_models/signup/Orientation2ViewModel.js': [
+  // The video presentation's offer and the player's answer share the logo.
+  'js/view_models/signup/OrientationPresentationOfferViewModel.js': [
     ...navLabel,
     ...logo,
-    ['`You have been contracted by SN.CORPORATION, a member of the', `\`You have been contracted by ${GUILD_CAPS}, a member of the`],
+    [' * The SN.CORP logo body', ' * The guild logo body'],
+    ['the proud history of SN.CORP.', `the proud history of ${GUILD_CAPS}.`],
+  ],
+  'js/view_models/signup/OrientationResponseViewModel.js': [
+    ...navLabel,
+    ['learn how SN.CORP became', `learn how ${GUILD_CAPS} became`],
+  ],
+  'js/view_models/signup/Orientation2ViewModel.js': [
+    ['you have been contracted by SN.CORPORATION, a founding member of the', `you have been contracted by ${GUILD_CAPS}, a founding member of the`],
   ],
   'js/view_models/signup/Orientation3ViewModel.js': navLabel,
   'js/view_models/signup/Orientation4ViewModel.js': [
@@ -202,16 +213,23 @@ module.exports = {
   'js/view_models/signup/Orientation5ViewModel.js': navLabel,
   'js/view_models/signup/Orientation7ViewModel.js': [
     ...navLabel,
-    ['harvest Alpha Matter on behalf of SN.CORPORATION.`', `harvest Alpha Matter on behalf of ${GUILD_CAPS}.\``],
+    ['harvest Alpha Matter on behalf of SN.CORPORATION and its clients.`', `harvest Alpha Matter on behalf of ${GUILD_CAPS} and its clients.\``],
   ],
   'js/view_models/signup/Orientation8ViewModel.js': navLabel,
   'js/view_models/signup/OrientationEndViewModel.js': [
     ...navLabel,
-    ['frontier regions, SN.CORP recommends', `frontier regions, ${GUILD_CAPS} recommends`],
+    ['frontier regions, SN.CORP requires', `frontier regions, ${GUILD_CAPS} requires`],
+  ],
+  'js/view_models/signup/OrientationNoResponsibilityViewModel.js': [
+    ['`SN.CORPORATION accepts no responsibility', `\`${GUILD_CAPS} accepts no responsibility`],
   ],
   'js/view_models/signup/IncomingCall3ViewModel.js': [
-    ['`<strong>SN.CORP:</strong> Greetings, SN.CORPORATION employee.', `\`<strong>${GUILD_CAPS}:</strong> Greetings, ${GUILD_CAPS} employee.`],
+    ['`<strong>SN.CORP:</strong> Greetings, Struct. Congratulations on your new career with SN.CORPORATION.',
+      `\`<strong>${GUILD_CAPS}:</strong> Greetings, Struct. Congratulations on your new career with ${GUILD_CAPS}.`],
   ],
+  // webapp's recovery key screens, which this sign-up never shows.
+  'js/view_models/signup/RecoveryKeyCreationViewModel.js': navLabel,
+  'js/view_models/signup/RecoveryKeyConfirmationViewModel.js': navLabel,
   'js/view_models/templates/OrientationStructDeployedTemplate.js': navLabel,
   'js/view_models/templates/HRBotTalkingTemplate.js': navLabel,
   // The Performance Review (objectives): its dialogue and arrival briefing.
