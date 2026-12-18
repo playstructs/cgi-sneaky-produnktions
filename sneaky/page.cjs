@@ -20,15 +20,6 @@ const BLOCK = /{%\s*block\s+(\w+)\s*%}([\s\S]*?){%\s*endblock\s*%}/g;
 // Symfony's routes, as this site serves them.
 const ROUTES = {app_game: '/', app_sector_blitz: '/sector-blitz'};
 
-// Google Tag Manager, high in <head> as Google asks.
-const TRACKING = `<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-58HZKHDD"></script>
-        <script>
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-        </script>
-        `;
-
 // The game's; the leaderboard's template has its own.
 const DESCRIPTION = `<meta name="description" content="The Sneaky Produnktions Structs Guild.">
         `;
@@ -96,11 +87,9 @@ function renderLeaderboard(bundle) {
   return {pages, stale, dependencies};
 }
 
-/** Adds tracking, the icons and the overlay's styles, and checks that no Twig is left. */
+/** Adds the icons and the overlay's styles, and checks that no Twig is left. */
 function finish(html, description = '') {
-  html = html
-    .replace('<title>', TRACKING + '<title>')
-    .replace('</head>', description + HEAD);
+  html = html.replace('</head>', description + HEAD);
 
   const leftover = html.match(/{[{%][\s\S]*?[}%]}/);
   if (leftover) {
