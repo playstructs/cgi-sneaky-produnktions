@@ -1,7 +1,9 @@
 // Renders structs-webapp's pages to static HTML, with the Sneaky Produnktions overlay
 // applied: the game (templates/game/index.html.twig on templates/base.html.twig)
 // and the public Sector Blitz leaderboard (templates/sector_blitz/index.html.twig),
-// once for /sector-blitz and once per sector, as webapp's routes serve it.
+// once for /sector-blitz and once per sector, as webapp's routes serve it, for
+// the latest contest. The pages of one contest (/sector-blitz/contest/<contest>)
+// can't be rendered ahead, for any contest number, and are not served.
 //
 // Only what those templates use is understood: blocks, comments, path() of
 // their routes, the sector and the webpack asset() call. Anything else
@@ -59,7 +61,7 @@ function renderPage(indexBundle) {
 /** @return {string[]} the sectors with a page of their own, from the route's requirement */
 function leaderboardSectors() {
   const controller = fs.readFileSync(path.join(UPSTREAM_SRC, LEADERBOARD_CONTROLLER), 'utf8');
-  const requirement = controller.match(/'\/sector-blitz\/{sector}'[^\n]*'sector'\s*=>\s*'([\d|]+)'/);
+  const requirement = controller.match(/const string SECTOR\s*=\s*'([\d|]+)'/);
   if (!requirement) {
     throw new Error(`sneaky: page: no sector requirement in ${LEADERBOARD_CONTROLLER}`);
   }
@@ -77,6 +79,9 @@ function renderLeaderboard(bundle) {
       if (!(route in ROUTES)) throw new Error(`sneaky: page: unknown route ${route}`);
       return ROUTES[route];
     })
+    // Every page here is the latest contest's.
+    .replace(/{{\s*contest\s*\?\?\s*''\s*}}/g, '')
+    .replace(/{{\s*contest\s*\?\s*path\('app_sector_blitz_contest',\s*{contest:\s*contest}\)\s*:\s*path\('app_sector_blitz'\)\s*}}/g, ROUTES.app_sector_blitz)
     .replace(/{{\s*asset\('js\/sectorBlitz\.js',\s*'webpack'\)\s*}}/g, '/' + bundle);
   const page = sector => finish(template.replace(/{{\s*sector\s*\?\?\s*''\s*}}/g, sector));
   const pages = {'sector-blitz/index.html': page('')};
