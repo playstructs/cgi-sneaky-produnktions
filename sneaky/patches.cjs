@@ -36,23 +36,6 @@ module.exports = {
   ],
   'js/managers/SigningClientManager.js': [
     [': `ws://${window.location.hostname}:26657`)', ': (__sneaky.guild.chainWs || `ws://${window.location.hostname}:26657`))'],
-    // Under the current protocol the signing queue only sends a player's own
-    // messages built from a gameplay intent; a plain queued message is refused
-    // ("Queued intent requires current-protocol preparation"). Upstream moved
-    // MsgPlayerUpdateName there but not MsgPlayerUpdatePfp, which the Sneaky
-    // gallery signs (sneaky/runtime/pfp.js, gallery.js).
-    [
-      "const id = this.queue.enqueueImmediate(\n      '/structs.structs.MsgPlayerUpdatePfp',",
-      "const id = this.queue.enqueueGameplayImmediate(\n      '/structs.structs.MsgPlayerUpdatePfp',",
-    ],
-  ],
-  'js/util/GameplayIntent.js': [
-    // Like the name, a player's own pfp: the native handler, exercised by the
-    // signed simulation, checks the signer's authority over the player.
-    [
-      "  '/structs.structs.MsgPlayerUpdateName': null,\n",
-      "  '/structs.structs.MsgPlayerUpdateName': null,\n  '/structs.structs.MsgPlayerUpdatePfp': null,\n",
-    ],
   ],
   'js/api/GuildAPI.js': [
     ["this.apiUrl = '/api';", guildApi('')],
@@ -168,7 +151,7 @@ module.exports = {
 
   // Sneaky Produnktions in place of SN Corp.
   'templates/game/index.html.twig': [
-    ['{% block title %}Structs{% endblock %}', `{% block title %}${GUILD} | Structs{% endblock %}`],
+    ['{% block title %}Play Structs: Free Open Beta of the 5X Space Strategy Game{% endblock %}', `{% block title %}${GUILD} | Structs{% endblock %}`],
   ],
   'js/tutorial/TutorialCopy.js': [
     ['`SN.CORP certifies that you now meet', `\`${GUILD_CAPS} certifies that you now meet`],
@@ -239,6 +222,7 @@ module.exports = {
     ["'briefing.sn-corporation': 'SN.Corporation',", `'briefing.sn-corporation': '${GUILD}',`],
   ],
   'js/i18n/en/objectives.js': [
+    ['Disclaimer: SN.CORP is not liable', `Disclaimer: ${GUILD_CAPS} is not liable`],
     ['top 99.999% of all SN.CORP employees.', `top 99.999% of all ${GUILD_CAPS} employees.`],
     ["'SN.CORP values your contributions.", `'${GUILD_CAPS} values your contributions.`],
     ['bottom 1% of all SN.CORP employees.', `bottom 1% of all ${GUILD_CAPS} employees.`],
